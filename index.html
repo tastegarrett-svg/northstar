@@ -1,492 +1,320 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Northstar Loans Philippines</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fb;
-  color: #243447;
-}
-
-header {
-  background: #102a43;
-  color: white;
-  padding: 20px;
-}
-
-header h2 {
-  margin: 0;
-  font-size: 21px;
-}
-
-nav {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 12px;
-  background: white;
-}
-
-nav button {
-  border: none;
-  background: #edf2f7;
-  color: #102a43;
-  padding: 11px 14px;
-  border-radius: 8px;
-  white-space: nowrap;
-  font-weight: bold;
-}
-
-nav button:hover {
-  background: #dce7f1;
-}
-
-.container {
-  max-width: 850px;
-  margin: 20px auto;
-  padding: 15px;
-}
-
-.card {
-  background: white;
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 18px;
-  box-shadow: 0 3px 12px rgba(0,0,0,.04);
-}
-
-h1, h2, h3 {
-  color: #102a43;
-}
-
-.subtitle {
-  color: #68798a;
-  line-height: 1.5;
-}
-
-.amount {
-  font-size: 30px;
-  font-weight: bold;
-  color: #102a43;
-  margin: 10px 0;
-}
-
-.status {
-  display: inline-block;
-  background: #fff2cf;
-  color: #946200;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d5dee8;
-  border-radius: 8px;
-  margin-top: 7px;
-  margin-bottom: 16px;
-  font-size: 15px;
-  background: white;
-}
-
-label {
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.primary {
-  width: 100%;
-  background: #102a43;
-  color: white;
-  border: none;
-  padding: 15px;
-  border-radius: 9px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.secondary {
-  background: #e8eef5;
-  color: #102a43;
-  border: none;
-  padding: 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.fee-summary {
-  background: #f3f6fb;
-  border: 1px solid #dce4ee;
-  border-radius: 12px;
-  padding: 16px;
-  margin: 12px 0 18px;
-}
-
-.fee-row, .fee-total {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-}
-
-.fee-total {
-  border-top: 1px solid #dce4ee;
-  margin-top: 7px;
-  padding-top: 14px;
-  color: #102a43;
-  font-weight: bold;
-}
-
-.small {
-  font-size: 12px;
-  color: #718096;
-  line-height: 1.5;
-}
-
-.hidden {
-  display: none;
-}
-
-.application {
-  border: 1px solid #dce4ee;
-  border-radius: 10px;
-  padding: 15px;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #718096;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#243447}
+header{background:#102a43;color:white;padding:20px}
+header h2{margin:0;font-size:21px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:white}
+nav button{border:none;background:#edf2f7;color:#102a43;padding:11px 14px;border-radius:8px;white-space:nowrap;font-weight:bold}
+nav button:hover{background:#dce7f1}
+.container{max-width:850px;margin:20px auto;padding:15px}
+.card{background:white;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+h1,h2,h3{color:#102a43}
+.subtitle{color:#68798a;line-height:1.5}
+.amount{font-size:30px;font-weight:bold;color:#102a43;margin:10px 0}
+.status{display:inline-block;background:#fff2cf;color:#946200;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #d5dee8;border-radius:8px;margin-top:7px;margin-bottom:16px;font-size:15px;background:white}
+label{font-weight:bold;font-size:14px}
+.primary{width:100%;background:#102a43;color:white;border:none;padding:15px;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:wait}
+.fee-summary{background:#f3f6fb;border:1px solid #dce4ee;border-radius:12px;padding:16px;margin:12px 0 18px}
+.fee-row,.fee-total{display:flex;justify-content:space-between;gap:12px;padding:9px 0}
+.fee-total{border-top:1px solid #dce4ee;margin-top:7px;padding-top:14px;color:#102a43;font-weight:bold}
+.small{font-size:12px;color:#718096;line-height:1.5}
+.hidden{display:none}
+.application{border:1px solid #dce4ee;border-radius:10px;padding:15px;margin-top:12px}
+footer{text-align:center;padding:25px;color:#718096;font-size:12px}
+.telegram-support{position:fixed;bottom:20px;right:16px;z-index:9999;background:#229ED9;color:white;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:bold;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.message{padding:12px;border-radius:8px;margin:12px 0;display:none;line-height:1.5;font-size:14px}
+.error{display:block;background:#fff0f0;color:#a12626}
+.success{display:block;background:#e9f8ef;color:#176b39}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h2>NORTHSTAR LOANS PHILIPPINES</h2>
-  <p style="margin-bottom:0;color:#d5e2ed">
-    Your loan journey starts here.
-  </p>
+<h2>NORTHSTAR LOANS PHILIPPINES</h2>
+<p style="margin-bottom:0;color:#d5e2ed">Your loan journey starts here.</p>
 </header>
 
 <nav>
-  <button onclick="showPage('overview')">Overview</button>
-  <button onclick="showPage('apply')">Apply for a loan</button>
-  <button onclick="showPage('applications')">My applications</button>
-  <button onclick="showPage('profile')">My profile</button>
+<button onclick="showPage('overview')">Overview</button>
+<button onclick="showPage('apply')">Apply for a loan</button>
+<button onclick="showPage('applications')">My applications</button>
+<button onclick="showPage('profile')">My profile</button>
 </nav>
 
 <div class="container">
 
-<!-- OVERVIEW -->
 <section id="overview">
+<div class="card">
+<h1>Welcome to Northstar</h1>
+<p class="subtitle">View your loan request and follow its progress.</p>
+<p class="subtitle">Your requested loan amount</p>
+<div class="amount" id="dashboardAmount">₱0</div>
+<span class="status" id="dashboardStatus">No application yet</span>
+<p class="small" id="dashboardReference">Application reference: Not submitted</p>
+</div>
 
-  <div class="card">
-    <h1>Welcome to Northstar</h1>
-    <p class="subtitle">
-      View your loan request and follow its progress.
-    </p>
-
-    <p class="subtitle">Your requested loan amount</p>
-    <div class="amount" id="dashboardAmount">₱0</div>
-
-    <span class="status" id="dashboardStatus">
-      No application yet
-    </span>
-
-    <p class="small" id="dashboardReference">
-      Application reference: Not submitted
-    </p>
-  </div>
-
-  <div class="card">
-    <h3>Application summary</h3>
-
-    <div class="fee-row">
-      <span>Requested amount</span>
-      <strong id="summaryLoan">₱0</strong>
-    </div>
-
-    <div class="fee-row">
-      <span>Processing fee</span>
-      <strong>₱500</strong>
-    </div>
-
-    <div class="fee-row">
-      <span>Illustrative total</span>
-      <strong id="summaryTotal">₱500</strong>
-    </div>
-
-    <p class="small">
-      The application processing fee of ₱500 will be refunded if your loan application is unsuccessful. If your application is approved, the fee will be handled according to the agreed loan terms.".
-    </p>
-
-    <button class="primary" onclick="showPage('apply')">
-      Apply for a loan
-    </button>
-  </div>
-
+<div class="card">
+<h3>Application summary</h3>
+<div class="fee-row"><span>Requested amount</span><strong id="summaryLoan">₱0</strong></div>
+<div class="fee-row"><span>Proposed processing fee</span><strong>₱500</strong></div>
+<div class="fee-row"><span>Illustrative total</span><strong id="summaryTotal">₱500</strong></div>
+<p class="small">The ₱500 fee  of ₱500 will be refunded if your loan application is unsuccessful. If your application is approved, the fee will be handled according to the agreed loan terms.".</p>
+<button class="primary" onclick="showPage('apply')">Apply for a loan</button>
+</div>
 </section>
 
-<!-- APPLY -->
 <section id="apply" class="hidden">
+<div class="card">
+<h2>Apply for a loan</h2>
+<p class="subtitle">Enter the amount and repayment period you would like to request.</p>
 
-  <div class="card">
-    <h2>Apply for a loan</h2>
-    <p class="subtitle">
-      Enter the amount and repayment period you would like to request.
-    </p>
+<div id="formMessage" class="message"></div>
 
-    <form id="loanForm">
+<form id="loanForm">
+<label>Full name</label>
+<input id="fullName" type="text" required placeholder="Enter your full name">
 
-      <label>Full name</label>
-      <input id="fullName" type="text" required
-      placeholder="Enter your full name">
+<label>Email address</label>
+<input id="email" type="email" required placeholder="Enter your email">
 
-      <label>Email address</label>
-      <input id="email" type="email" required
-      placeholder="Enter your email">
+<label>Mobile number</label>
+<input id="phone" type="tel" required placeholder="Enter your mobile number">
 
-      <label>Mobile number</label>
-      <input id="phone" type="tel" required
-      placeholder="Enter your mobile number">
+<label>Requested amount (PHP)</label>
+<input id="loanAmount" type="number" min="1000" max="500000" step="500" required placeholder="Example: 50000">
 
-      <label>Requested amount (PHP)</label>
-      <input id="loanAmount" type="number" min="1000"
-      max="500000" step="500" required
-      placeholder="Example: 50000">
+<div class="fee-summary">
+<div class="fee-row"><span>Requested loan amount</span><strong id="formLoanDisplay">₱0</strong></div>
+<div class="fee-row"><span>Proposed processing fee</span><strong>₱500</strong></div>
+<div class="fee-total"><span>Illustrative total</span><strong id="formTotalDisplay">₱500</strong></div>
+<p class="small">Illustrative breakdown only. No payment is being requested here.</p>
+</div>
 
-      <div class="fee-summary">
+<label>Repayment period</label>
+<select id="term" required>
+<option value="">Choose period</option>
+<option value="6 months">6 months</option>
+<option value="12 months">12 months</option>
+<option value="18 months">18 months</option>
+<option value="24 months">24 months</option>
+</select>
 
-        <div class="fee-row">
-          <span>Requested loan amount</span>
-          <strong id="formLoanDisplay">₱0</strong>
-        </div>
+<label>Loan purpose</label>
+<select id="purpose" required>
+<option value="">Choose purpose</option>
+<option>Personal expenses</option>
+<option>Business</option>
+<option>Emergency</option>
+<option>Education</option>
+<option>Other</option>
+</select>
 
-        <div class="fee-row">
-          <span>Proposed processing fee</span>
-          <strong>₱500</strong>
-        </div>
-
-        <div class="fee-total">
-          <span>Illustrative total</span>
-          <strong id="formTotalDisplay">₱500</strong>
-        </div>
-
-        <p class="small">
-          This is an illustrative breakdown only. The proposed fee
-          is not a payment request or an automatically payable debt.
-        </p>
-
-      </div>
-
-      <label>Repayment period</label>
-      <select id="term" required>
-        <option value="">Choose period</option>
-        <option value="6 months">6 months</option>
-        <option value="12 months">12 months</option>
-        <option value="18 months">18 months</option>
-        <option value="24 months">24 months</option>
-      </select>
-
-      <label>Loan purpose</label>
-      <select id="purpose" required>
-        <option value="">Choose purpose</option>
-        <option>Personal expenses</option>
-        <option>Business</option>
-        <option>Emergency</option>
-        <option>Education</option>
-        <option>Other</option>
-      </select>
-
-      <button type="submit" class="primary">
-        Submit application
-      </button>
-
-    </form>
-  </div>
-
+<button type="submit" class="primary" id="submitButton">Submit application</button>
+</form>
+</div>
 </section>
 
-<!-- APPLICATIONS -->
 <section id="applications" class="hidden">
-
-  <div class="card">
-    <h2>My applications</h2>
-    <div id="applicationList">
-      <p class="subtitle">No application submitted yet.</p>
-    </div>
-  </div>
-
+<div class="card">
+<h2>My applications</h2>
+<div id="applicationList"><p class="subtitle">No application submitted yet on this device.</p></div>
+<p class="small">This page currently displays applications submitted on this browser. Secure cross-device application tracking will need a separate customer verification feature.</p>
+</div>
 </section>
 
-<!-- PROFILE -->
 <section id="profile" class="hidden">
-
-  <div class="card">
-    <h2>My profile</h2>
-
-    <p><strong>Name:</strong> <span id="profileName">Not provided</span></p>
-    <p><strong>Email:</strong> <span id="profileEmail">Not provided</span></p>
-    <p><strong>Mobile:</strong> <span id="profilePhone">Not provided</span></p>
-
-    <p class="small">
-      Customer account registration and secure access will be
-      added when the shared database is connected.
-    </p>
-  </div>
-
+<div class="card">
+<h2>My profile</h2>
+<p><strong>Name:</strong> <span id="profileName">Not provided</span></p>
+<p><strong>Email:</strong> <span id="profileEmail">Not provided</span></p>
+<p><strong>Mobile:</strong> <span id="profilePhone">Not provided</span></p>
+<p class="small">Customer account registration and secure access have not yet been implemented.</p>
+</div>
 </section>
 
 </div>
 
 <footer>
-  Northstar Loans Philippines
-  <p>Loan terms, fees and eligibility are subject to applicable
-  Philippine laws and verification.</p>
+Northstar Loans Philippines
+<p>Loan terms, fees and eligibility are subject to applicable Philippine laws and verification.</p>
 </footer>
 
-<script>
+<a class="telegram-support" href="https://t.me/NorthstarLoansSupport" target="_blank" rel="noopener noreferrer">✈ Contact Northstar on Telegram</a>
 
+<script>
+// EXISTING NORTHSTAR SUPABASE PROJECT
+const SUPABASE_URL = "https://iffyvqdeyzekenjswnep.supabase.co";
+const SUPABASE_KEY = "sb_publishable_syrD3SMO6BkoITuenEcS8g_bixPmLnB";
+const SUBMIT_ENDPOINT = SUPABASE_URL + "/functions/v1/submit-loan-application";
 const PROCESSING_FEE = 500;
 
-function peso(amount) {
+function peso(amount){
   return "₱" + Number(amount || 0).toLocaleString("en-PH");
 }
 
-function showPage(page) {
-  ["overview", "apply", "applications", "profile"].forEach(id => {
+function showPage(page){
+  ["overview","apply","applications","profile"].forEach(id=>{
     document.getElementById(id).classList.add("hidden");
   });
-
   document.getElementById(page).classList.remove("hidden");
 }
 
-const loanInput = document.getElementById("loanAmount");
-
-loanInput.addEventListener("input", function() {
-  const amount = Number(this.value) || 0;
-  document.getElementById("formLoanDisplay").textContent = peso(amount);
-  document.getElementById("formTotalDisplay").textContent =
-    peso(amount + PROCESSING_FEE);
-});
-
-function loadApplication() {
-  const saved = localStorage.getItem("northstar_application");
-
-  if (!saved) return;
-
-  const app = JSON.parse(saved);
-
-  document.getElementById("dashboardAmount").textContent = peso(app.amount);
-  document.getElementById("dashboardStatus").textContent = app.status;
-  document.getElementById("dashboardReference").textContent =
-    "Application reference: " + app.reference;
-
-  document.getElementById("summaryLoan").textContent = peso(app.amount);
-  document.getElementById("summaryTotal").textContent =
-    peso(app.amount + PROCESSING_FEE);
-
-  document.getElementById("profileName").textContent = app.name;
-  document.getElementById("profileEmail").textContent = app.email;
-  document.getElementById("profilePhone").textContent = app.phone;
-
-  document.getElementById("applicationList").innerHTML = `
-    <div class="application">
-      <h3>Loan application</h3>
-      <p><strong>Reference:</strong> ${app.reference}</p>
-      <p><strong>Requested amount:</strong> ${peso(app.amount)}</p>
-      <p><strong>Proposed processing fee:</strong> ${peso(PROCESSING_FEE)}</p>
-      <p><strong>Illustrative total:</strong>
-        ${peso(app.amount + PROCESSING_FEE)}</p>
-      <p><strong>Repayment period:</strong> ${app.term}</p>
-      <p><strong>Purpose:</strong> ${app.purpose}</p>
-      <p><strong>Status:</strong> <span class="status">${app.status}</span></p>
-    </div>
-  `;
+function showMessage(message,type){
+  const box=document.getElementById("formMessage");
+  box.textContent=message;
+  box.className="message "+type;
 }
 
-document.getElementById("loanForm").addEventListener("submit", function(e) {
+const loanInput=document.getElementById("loanAmount");
+
+loanInput.addEventListener("input",function(){
+  const amount=Number(this.value)||0;
+  document.getElementById("formLoanDisplay").textContent=peso(amount);
+  document.getElementById("formTotalDisplay").textContent=peso(amount+PROCESSING_FEE);
+});
+
+function loadApplication(){
+  const saved=localStorage.getItem("northstar_application");
+  if(!saved)return;
+
+  try{
+    const app=JSON.parse(saved);
+
+    document.getElementById("dashboardAmount").textContent=peso(app.amount);
+    document.getElementById("dashboardStatus").textContent=app.status;
+    document.getElementById("dashboardReference").textContent="Application reference: "+app.reference;
+    document.getElementById("summaryLoan").textContent=peso(app.amount);
+    document.getElementById("summaryTotal").textContent=peso(app.amount+PROCESSING_FEE);
+    document.getElementById("profileName").textContent=app.name;
+    document.getElementById("profileEmail").textContent=app.email;
+    document.getElementById("profilePhone").textContent=app.phone;
+
+    document.getElementById("applicationList").innerHTML="";
+    const card=document.createElement("div");
+    card.className="application";
+
+    const details=[
+      ["Reference",app.reference],
+      ["Requested amount",peso(app.amount)],
+      ["Proposed processing fee",peso(PROCESSING_FEE)],
+      ["Repayment period",app.term],
+      ["Purpose",app.purpose],
+      ["Status",app.status]
+    ];
+
+    const heading=document.createElement("h3");
+    heading.textContent="Loan application";
+    card.appendChild(heading);
+
+    details.forEach(([label,value])=>{
+      const p=document.createElement("p");
+      const strong=document.createElement("strong");
+      strong.textContent=label+": ";
+      p.appendChild(strong);
+      p.appendChild(document.createTextNode(value));
+      card.appendChild(p);
+    });
+
+    document.getElementById("applicationList").appendChild(card);
+  }catch(error){
+    localStorage.removeItem("northstar_application");
+  }
+}
+
+document.getElementById("loanForm").addEventListener("submit",async function(e){
   e.preventDefault();
 
-  const amount = Number(loanInput.value);
+  const button=document.getElementById("submitButton");
+  const amount=Number(loanInput.value);
 
-  if (amount < 1000 || amount > 500000) {
-    alert("Please enter an amount between ₱1,000 and ₱500,000.");
+  if(amount<1000||amount>500000){
+    showMessage("Please enter an amount between ₱1,000 and ₱500,000.","error");
     return;
   }
 
-  const app = {
-    name: document.getElementById("fullName").value.trim(),
-    email: document.getElementById("email").value.trim(),
-    phone: document.getElementById("phone").value.trim(),
-    amount: amount,
-    term: document.getElementById("term").value,
-    purpose: document.getElementById("purpose").value,
-    reference: "NS-" + Date.now().toString().slice(-8),
-    status: "Pending"
+  const app={
+    name:document.getElementById("fullName").value.trim(),
+    email:document.getElementById("email").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    amount:amount,
+    term:document.getElementById("term").value,
+    purpose:document.getElementById("purpose").value,
+    reference:"NS-"+Date.now().toString().slice(-8),
+    status:"Pending"
   };
 
-  localStorage.setItem("northstar_application", JSON.stringify(app));
+  const payload={
+    full_name:app.name,
+    email:app.email,
+    loan_amount:app.amount,
+    loan_purpose:app.purpose,
+    additional_details:JSON.stringify({
+      phone:app.phone,
+      repayment_period:app.term,
+      application_reference:app.reference,
+      proposed_processing_fee:PROCESSING_FEE,
+      fee_status:"Not paid",
+      application_status:"Pending"
+    })
+  };
 
-  loadApplication();
-  this.reset();
+  button.disabled=true;
+  button.textContent="Submitting...";
+  showMessage("Sending your application securely...","success");
 
-  document.getElementById("formLoanDisplay").textContent = "₱0";
-  document.getElementById("formTotalDisplay").textContent = "₱500";
+  try{
+    const response=await fetch(SUBMIT_ENDPOINT,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_KEY,
+        "Authorization":"Bearer "+SUPABASE_KEY
+      },
+      body:JSON.stringify(payload)
+    });
 
-  showPage("overview");
+    const responseText=await response.text();
+    let result={};
 
-  alert("Your sample application has been saved in this browser. Reference: " + app.reference);
+    try{
+      result=responseText?JSON.parse(responseText):{};
+    }catch(parseError){
+      result={message:responseText};
+    }
+
+    if(!response.ok){
+      throw new Error(result.message||result.error||responseText||"The server rejected the application. HTTP "+response.status);
+    }
+
+    // Save a local copy only after the server accepts the application.
+    localStorage.setItem("northstar_application",JSON.stringify(app));
+
+    loadApplication();
+    this.reset();
+    document.getElementById("formLoanDisplay").textContent="₱0";
+    document.getElementById("formTotalDisplay").textContent="₱500";
+
+    showPage("overview");
+    alert("Your application was submitted. Reference: "+app.reference);
+  }catch(error){
+    console.error("Northstar submission error:",error);
+    showMessage("Your application was NOT confirmed as submitted. "+error.message+" Please try again or contact Northstar support.","error");
+  }finally{
+    button.disabled=false;
+    button.textContent="Submit application";
+  }
 });
 
 loadApplication();
-
 </script>
-
-  
-<style>
-.telegram-support {
-  position: fixed;
-  bottom: 20px;
-  right: 16px;
-  z-index: 9999;
-  background: #229ED9;
-  color: white;
-  padding: 15px 20px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 15px;
-  box-shadow: 0 4px 14px rgba(0,0,0,.2);
-}
-.telegram-support:hover {
-  background: #168ac4;
-}
-</style>
-
-<a class="telegram-support"
-   href="https://t.me/NorthstarLoansSupport"
-   target="_blank"
-   rel="noopener noreferrer">
-  ✈ Contact Northstar on Telegram
-</a>
-  
 </body>
 </html>
